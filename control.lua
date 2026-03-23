@@ -835,6 +835,21 @@ local function onResearchUncompleted(event)
     end
 end
 
+remote.add_interface("rampant-evolution-fixed", {
+    get_stats = function()
+        return {
+            stats = world.stats,
+            totalPositiveEvolution = world.totalPostiveEvolution,
+            totalNegativeEvolution = world.totalNegativeEvolution,
+            lastChangeShort    = world.lastChangeShort,
+            lastChangeLong     = world.lastChangeLong,
+            lastChangeLongLong = world.lastChangeLongLong,
+            surface_name = storage.evolution_surface and storage.evolution_surface.name or "nauvis",
+        }
+    end
+})
+
+
 -- hooks
 
 script.on_event(
